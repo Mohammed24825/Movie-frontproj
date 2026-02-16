@@ -1,0 +1,188 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Welcome - Register</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script type="text/javascript">
+
+        function validname(value) 
+        {
+            if (!value) return "Full Name is required.";
+            if (value.length < 3) return "Full Name must be at least 3 characters.";
+            if (!/^[a-zA-Z\s]+$/.test(value)) return "Full Name can only contain letters and spaces.";
+            return "";
+        }
+
+        function validmail(value) 
+        {
+            if (!value) return "Email is required.";
+            var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(value)) return "Please enter a valid email address.";
+            return "";
+        }
+
+        function validpass(value) 
+        {
+            if (!value) return "Password is required.";
+            if (value.length < 6) return "Password must be at least 6 characters.";
+            if (!/[A-Z]/.test(value)) return "Password must contain at least 1 uppercase letter.";
+            if (!/[0-9]/.test(value)) return "Password must contain at least 1 number.";
+            return "";
+        }
+
+        function validateRepeatPassword(password, repeatPassword) 
+        {
+            if (!repeatPassword) return "Please repeat your password.";
+            if (password !== repeatPassword) return "Passwords do not match.";
+            return "";
+        }
+
+        function validuser(value) 
+        {
+            if (!value) return "Username is required.";
+            if (value.length < 3) return "Username must be at least 3 characters.";
+            if (!/^[a-zA-Z0-9_]+$/.test(value)) return "Username can only contain letters, numbers, and underscores.";
+            return "";
+        }
+
+        function showerroe(fieldId, message) 
+        {
+            var errorspan = document.getElementById(fieldId + '-error');
+            var input = document.getElementById(fieldId);
+            if (message) 
+            {
+                errorspan.innerHTML = message;
+                errorspan.style.display = 'block';
+                input.style.borderColor = '#ff4d4d';
+            } 
+            else 
+            {
+                errorspan.innerHTML = '';
+                errorspan.style.display = 'none';
+                input.style.borderColor = '#444';
+            }
+        }
+
+        function setvalid() 
+        {
+            document.getElementById('fullname').onkeyup = function () 
+            {
+                showerroe('fullname', validname(this.value));
+            };
+            document.getElementById('email').onkeyup = function () 
+            {
+                showerroe('email', validmail(this.value));
+            };
+            document.getElementById('password').onkeyup = function () 
+            {
+                showerroe('password', validpass(this.value));
+                var rp = document.getElementById('repeat-password').value;
+                if (rp) showerroe('repeat-password', validateRepeatPassword(this.value, rp));
+            };
+            document.getElementById('repeat-password').onkeyup = function () 
+            {
+                var pw = document.getElementById('password').value;
+                showerroe('repeat-password', validateRepeatPassword(pw, this.value));
+            };
+            document.getElementById('username').onkeyup = function () 
+            {
+                showerroe('username', validuser(this.value));
+            };
+        }
+
+        function handlereg(event) 
+        {
+            if (event.preventDefault) event.preventDefault();
+            else event.returnValue = false;
+
+            var fullName = document.getElementById('fullname').value;
+            var email = document.getElementById('email').value;
+            var password = document.getElementById('password').value;
+            var repeatPassword = document.getElementById('repeat-password').value;
+            var username = document.getElementById('username').value;
+
+            var errors = [];
+            var e1 = validname(fullName);
+            var e2 = validmail(email);
+            var e3 = validpass(password);
+            var e4 = validateRepeatPassword(password, repeatPassword);
+            var e5 = validuser(username);
+
+            showerroe('fullname', e1);
+            showerroe('email', e2);
+            showerroe('password', e3);
+            showerroe('repeat-password', e4);
+            showerroe('username', e5);
+
+            if (e1 || e2 || e3 || e4 || e5) 
+            {
+                return false;
+            }
+
+            var userData = {
+                fullName: fullName,
+                email: email,
+                password: password,
+                username: username
+            };
+
+            localStorage.setItem('user_data', JSON.stringify(userData));
+
+            window.location.href = 'welcome.html';
+            return false;
+        }
+
+        window.onload = function () 
+        {
+            setvalid();
+        };
+    </script>
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-container">
+        <h1 class="auth-title">Welcome</h1>
+
+        <div class="auth-nav">
+            <a href="login.html" class="auth-link">LOGIN</a>
+            <span class="auth-sep"></span>
+            <a href="register.html" class="auth-link active">SIGNUP</a>
+            <div class="nav-underline-signup"></div>
+        </div>
+
+        <form class="auth-form" onsubmit="return handlereg(event)">
+            <div class="form-group">
+                <input type="text" id="fullname" class="auth-input" placeholder="Full Name" autocomplete="off">
+                <span id="fullname-error" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="email" class="auth-input" placeholder="Email" autocomplete="off">
+                <span id="email-error" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="password" class="auth-input" placeholder="Password">
+                <span id="password-error" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="repeat-password" class="auth-input" placeholder="Repeat the password">
+                <span id="repeat-password-error" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="username" class="auth-input" placeholder="UserName">
+                <span id="username-error" class="field-error"></span>
+            </div>
+
+            <button type="submit" class="auth-btn">Confirm</button>
+        </form>
+    </div>
+
+</body>
+
+</html>

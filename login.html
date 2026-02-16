@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Welcome - Login</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script type="text/javascript">
+        function handleLogin(event) 
+        {
+            if (event.preventDefault) event.preventDefault();
+            else event.returnValue = false;
+
+            var usernameInput = document.getElementById('username').value;
+            var passwordInput = document.getElementById('password').value;
+
+            var storedData = localStorage.getItem('user_data');
+
+            if (!storedData) {
+                alert("No user registered!");
+                return false;
+            }
+
+            var userData = JSON.parse(storedData);
+
+            if (usernameInput === userData.username && passwordInput === userData.password) 
+            {
+                // Successful login
+                localStorage.setItem('isLoggedIn', 'true');
+                window.location.href = 'success.html';
+            } else {
+                alert("Invalid Credentials!");
+            }
+
+            return false;
+        }
+    </script>
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-container">
+        <h1 class="auth-title">Welcome</h1>
+
+        <div class="auth-nav">
+            <a href="login.html" class="auth-link active">LOGIN</a>
+            <span class="auth-sep"></span>
+            <a href="register.html" class="auth-link">SIGNUP</a>
+            <div class="nav-underline-login"></div>
+        </div>
+
+        <form class="auth-form" onsubmit="return handleLogin(event)">
+
+            <div class="form-group">
+                <input type="text" id="username" class="auth-input" placeholder="User">
+                <span class="icon-user"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="password" class="auth-input" placeholder="Password">
+                <span class="icon-eye"></span>
+            </div>
+
+            <div class="forgot-pass">
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="auth-btn">LOGIN</button>
+        </form>
+    </div>
+
+</body>
+
+</html>

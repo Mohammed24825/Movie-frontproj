@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Characters - Di</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <nav class="glass-nav">
+        <div class="logo">
+            <img src="assets/logo.png" alt="Brand Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="movies.html">Movies</a></li>
+            <li><a href="series.html">Series</a></li>
+            <li><a href="collection.html">Collection</a></li>
+            <li><a href="actors.html">Characters</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div class="user-menu-wrapper">
+                <i data-lucide="user-round" id="user-icon"></i>
+                <div class="user-dropdown" id="user-dropdown">
+                    <a href="#" class="dropdown-item">
+                        <i data-lucide="log-in"></i>
+                        <span>Login</span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <i data-lucide="user-plus"></i>
+                        <span>Register</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <br><br><br><br>
+
+
+
+
+    <section class="movie-section">
+        <div class="section-header">
+            <h2 class="section-title">Characters</h2>
+            <div class="toggle-container">
+                <div class="toggle-btn" id="toggle-btn">
+                    <span class="toggle-option active" data-type="actors">Actors</span>
+                    <span class="toggle-option" id="directors" data-type="directors">Directors</span>
+                    <div class="toggle-slider"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="loading-spinner">
+            <p>Loading...</p>
+        </div>
+
+        <!-- Actors Grid -->
+        <div class="char-grid active" id="actors-grid">
+            <!-- Will be populated dynamically -->
+        </div>
+
+        <!-- Directors Grid -->
+        <div class="char-grid" id="directors-grid">
+            <!-- Will be populated dynamically -->
+        </div>
+    </section>
+
+
+
+
+
+    <footer class="site-footer">
+        <div class="studios-container">
+            <h2 class="studios-title">Studios</h2>
+            <div class="studios-grid">
+                <div class="studio-card"><img src="assets/hbo.png" alt="HBO"></div>
+                <div class="studio-card"><img src="assets/disney.png" alt="Disney+"></div>
+                <div class="studio-card"><img src="assets/marvel.png" alt="Marvel"></div>
+                <div class="studio-card"><img src="assets/sony.png" alt="Sony"></div>
+                <div class="studio-card"><img src="assets/appletv.png" alt="Apple TV+"></div>
+            </div>
+        </div>
+
+        <div class="footer-content">
+            <div class="footer-links-grid">
+                <a href="#">Get Di App ></a>
+                <a href="#">Help ></a>
+                <a href="#">Omni Pro ></a>
+                <a href="#">Advertising ></a>
+                <a href="#">Di Developer ></a>
+                <a href="#">Jobs ></a>
+                <a href="#">Privacy Policy ></a>
+            </div>
+
+            <div class="social-icons">
+                <a href="#"><i data-lucide="facebook"></i></a>
+                <a href="#"><i data-lucide="instagram"></i></a>
+                <a href="#"><i data-lucide="linkedin"></i></a>
+                <a href="#"><i data-lucide="youtube"></i></a>
+                <a href="#"><i data-lucide="send"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="actors-api.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies - Di</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <nav class="glass-nav">
+        <div class="logo">
+            <img src="assets/logo.png" alt="Brand Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="movies.html" class="active">Movies</a></li>
+            <li><a href="series.html">Series</a></li>
+            <li><a href="collection.html">Collection</a></li>
+            <li><a href="actors.html">Characters</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div class="user-menu-wrapper">
+                <i data-lucide="user-round" id="user-icon"></i>
+                <div class="user-dropdown" id="user-dropdown">
+                    <a href="#" class="dropdown-item">
+                        <i data-lucide="log-in"></i>
+                        <span>Login</span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <i data-lucide="user-plus"></i>
+                        <span>Register</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <section class="movie-section" style="padding-top: 130px;">
+        <div class="section-header">
+            <h2 class="section-title">Movies</h2>
+        </div>
+
+        <!-- Genre Filter Pills -->
+        <div class="genre-container">
+            <div class="genre-list" id="genre-filter">
+                <span class="genre-pill active" data-genre="all">All</span>
+                <!-- Genres will be populated dynamically -->
+            </div>
+        </div>
+
+        <!-- Movie Cards Grid (uses same .movie-grid and .movie-card styles as index) -->
+        <div class="movie-grid" id="movies-grid" style="flex-wrap: wrap;">
+            <!-- Cards will be populated dynamically from moviesData -->
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="studios-container">
+            <h2 class="studios-title">Studios</h2>
+            <div class="studios-grid">
+                <div class="studio-card"><img src="assets/hbo.png" alt="HBO"></div>
+                <div class="studio-card"><img src="assets/disney.png" alt="Disney+"></div>
+                <div class="studio-card"><img src="assets/marvel.png" alt="Marvel"></div>
+                <div class="studio-card"><img src="assets/sony.png" alt="Sony"></div>
+                <div class="studio-card"><img src="assets/appletv.png" alt="Apple TV+"></div>
+            </div>
+        </div>
+
+        <div class="footer-content">
+            <div class="footer-links-grid">
+                <a href="#">Get Di App ></a>
+                <a href="#">Help ></a>
+                <a href="#">Di Pro ></a>
+                <a href="#">Advertising ></a>
+                <a href="#">Di Developer ></a>
+                <a href="#">Jobs ></a>
+                <a href="#">Privacy Policy ></a>
+            </div>
+
+            <div class="social-icons">
+                <a href="#"><i data-lucide="facebook"></i></a>
+                <a href="#"><i data-lucide="instagram"></i></a>
+                <a href="#"><i data-lucide="linkedin"></i></a>
+                <a href="#"><i data-lucide="youtube"></i></a>
+                <a href="#"><i data-lucide="send"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="movie/movies-data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () 
+        {
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            var grid = document.getElementById('movies-grid');
+            var collectionfilter = document.getElementById('genre-filter');
+            var allGenres = [];
+
+            for (var key in moviesData) 
+            {
+                if (moviesData.hasOwnProperty(key)) 
+                {
+                    var movie = moviesData[key];
+                    for (var i = 0; i < movie.genres.length; i++) {
+                        if (allGenres.indexOf(movie.genres[i]) === -1) {
+                            allGenres.push(movie.genres[i]);
+                        }
+                    }
+                }
+            }
+
+            for (var g = 0; g < allGenres.length; g++) 
+            {
+                var pill = document.createElement('span');
+                pill.className = 'genre-pill';
+                pill.setAttribute('data-genre', allGenres[g]);
+                pill.textContent = allGenres[g];
+                collectionfilter.appendChild(pill);
+            }
+
+            function renderMovies(filterGenre) 
+            {
+                grid.innerHTML = '';
+
+                for (var key in moviesData) 
+                {
+                    if (moviesData.hasOwnProperty(key)) 
+                    {
+                        var movie = moviesData[key];
+
+                        if (filterGenre && filterGenre !== 'all') 
+                        {
+                            if (movie.genres.indexOf(filterGenre) === -1) continue;
+                        }
+
+                        var stars = '';
+                        for (var s = 0; s < 5; s++) 
+                        {
+                            stars += s < movie.rating ? '⭐' : '★';
+                        }
+
+                        var card = document.createElement('div');
+                        card.className = 'movie-card';
+                        card.setAttribute('data-movie-id', key);
+
+                        card.innerHTML =
+                            '<img src="' + movie.posterImage + '" alt="' + movie.title + '">' +
+                            '<div class="card-overlay">' +
+                            '<h3>' + movie.title + '</h3>' +
+                            '<div class="rating">' + stars + ' ' + movie.ratingScore + '</div>' +
+                            '</div>';
+
+                        (function (movieId) 
+                        {
+                            card.addEventListener('click', function () 
+                            {
+                                window.location.href = 'movie.html?id=' + movieId;
+                            });
+                        })(key);
+
+                        grid.appendChild(card);
+                    }
+                }
+            }
+
+            renderMovies('all');
+
+            var pills = collectionfilter.querySelectorAll('.genre-pill');
+            for (var p = 0; p < pills.length; p++) 
+            {
+                pills[p].addEventListener('click', function () 
+                {
+                    var allPills = collectionfilter.querySelectorAll('.genre-pill');
+                    for (var a = 0; a < allPills.length; a++) 
+                    {
+                        allPills[a].classList.remove('active');
+                    }
+                    this.classList.add('active');
+                    renderMovies(this.getAttribute('data-genre'));
+                });
+            }
+
+            var usermenu = document.querySelector('.user-menu-wrapper');
+            var userdrop = document.getElementById('user-dropdown');
+            if (usermenu && userdrop) 
+            {
+                usermenu.addEventListener('click', function (e) 
+                {
+                    e.stopPropagation();
+                    userdrop.classList.toggle('show');
+                });
+                document.addEventListener('click', function () 
+                {
+                    userdrop.classList.remove('show');
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

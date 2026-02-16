@@ -1,0 +1,30 @@
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Welcome</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script type="text/javascript">
+        window.onload = function () 
+        {
+            setTimeout(function () 
+            {
+                window.location.href = 'login.html';
+            }, 5000);
+        };
+    </script>
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-container welcome-container">
+        <h1>Welcome</h1>
+        <p>You have successfully registered.</p>
+        <p>Redirecting to login in 5 seconds...</p>
+
+        <br>
+        <div class="loader"></div>
+    </div>
+
+</body>
+
+</html>

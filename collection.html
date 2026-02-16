@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection - Di</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <nav class="glass-nav">
+        <div class="logo">
+            <img src="assets/logo.png" alt="Brand Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="movies.html">Movies</a></li>
+            <li><a href="series.html">Series</a></li>
+            <li><a href="collection.html">Collection</a></li>
+            <li><a href="actors.html">Characters</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div class="user-menu-wrapper">
+                <i data-lucide="user-round" id="user-icon"></i>
+                <div class="user-dropdown" id="user-dropdown">
+                    <a href="login.html" class="dropdown-item">
+                        <i data-lucide="log-in"></i>
+                        <span>Login</span>
+                    </a>
+                    <a href="register.html" class="dropdown-item">
+                        <i data-lucide="user-plus"></i>
+                        <span>Register</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <section class="movie-section" style="padding-top: 130px;">
+        <div class="section-header">
+            <h2 class="section-title">Collection</h2>
+        </div>
+
+        <!-- Collection grids will be populated dynamically -->
+        <div id="collections-container"></div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="studios-container">
+            <h2 class="studios-title">Studios</h2>
+            <div class="studios-grid">
+                <div class="studio-card"><img src="assets/hbo.png" alt="HBO"></div>
+                <div class="studio-card"><img src="assets/disney.png" alt="Disney+"></div>
+                <div class="studio-card"><img src="assets/marvel.png" alt="Marvel"></div>
+                <div class="studio-card"><img src="assets/sony.png" alt="Sony"></div>
+                <div class="studio-card"><img src="assets/appletv.png" alt="Apple TV+"></div>
+            </div>
+        </div>
+
+        <div class="footer-content">
+            <div class="footer-links-grid">
+                <a href="#">Get Di App ></a>
+                <a href="#">Help ></a>
+                <a href="#">Di Pro ></a>
+                <a href="#">Advertising ></a>
+                <a href="#">Di Developer ></a>
+                <a href="#">Jobs ></a>
+                <a href="#">Privacy Policy ></a>
+            </div>
+
+            <div class="social-icons">
+                <a href="#"><i data-lucide="facebook"></i></a>
+                <a href="#"><i data-lucide="instagram"></i></a>
+                <a href="#"><i data-lucide="linkedin"></i></a>
+                <a href="#"><i data-lucide="youtube"></i></a>
+                <a href="#"><i data-lucide="send"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load movies data -->
+    <script src="movie/movies-data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // Initialize Lucide icons
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            // Define collections - each collection groups movies by a theme/genre
+            var collections = [
+                {
+                    name: 'Action Blockbusters',
+                    genre: 'Action',
+
+                },
+                {
+                    name: 'Sci-Fi Essentials',
+                    genre: 'Sci-Fi',
+
+                },
+                {
+                    name: 'Thriller & Crime',
+                    genre: 'Thriller',
+
+                },
+                {
+                    name: 'Drama Masterpieces',
+                    genre: 'Drama',
+
+                },
+                {
+                    name: 'Animation & Family',
+                    genre: 'Animation',
+
+                }
+            ];
+
+            var container = document.getElementById('collections-container');
+
+            // For each collection, find matching movies and render a section
+            for (var c = 0; c < collections.length; c++) {
+                var col = collections[c];
+                var matchingMovies = [];
+
+                // Find movies that match this collection's genre
+                for (var key in moviesData) {
+                    if (moviesData.hasOwnProperty(key)) {
+                        var movie = moviesData[key];
+                        if (movie.genres.indexOf(col.genre) !== -1) {
+                            matchingMovies.push({ id: key, data: movie });
+                        }
+                    }
+                }
+
+                // Only render the collection if there are matching movies
+                if (matchingMovies.length === 0) continue;
+
+                // Create section header
+                var sectionDiv = document.createElement('div');
+                sectionDiv.style.marginBottom = '50px';
+
+                var header = document.createElement('div');
+                header.className = 'section-header';
+                header.innerHTML = '<h2 class="section-title">' + col.name + '</h2>' +
+                    '<a href="movies.html" class="see-more">See More <i data-lucide="chevron-right"></i></a>';
+
+                sectionDiv.appendChild(header);
+
+                // Create movie grid (same class as index.html)
+                var grid = document.createElement('div');
+                grid.className = 'movie-grid';
+
+                for (var m = 0; m < matchingMovies.length; m++) {
+                    var movie = matchingMovies[m];
+
+                    // Build rating stars
+                    var stars = '';
+                    for (var s = 0; s < 5; s++) {
+                        stars += s < movie.data.rating ? '⭐' : '★';
+                    }
+
+
+                    var card = document.createElement('div');
+                    card.className = 'movie-card';
+                    card.setAttribute('data-movie-id', movie.id);
+
+                    card.innerHTML =
+                        '<img src="' + movie.data.posterImage + '" alt="' + movie.data.title + '">' +
+                        '<div class="card-overlay">' +
+                        '<h3>' + movie.data.title + '</h3>' +
+                        '<div class="rating">' + stars + ' ' + movie.data.ratingScore + '</div>' +
+                        '</div>';
+
+                    // Click handler to navigate to movie details
+                    (function (movieId) {
+                        card.addEventListener('click', function () {
+                            window.location.href = 'movie.html?id=' + movieId;
+                        });
+                    })(movie.id);
+
+                    grid.appendChild(card);
+                }
+
+                sectionDiv.appendChild(grid);
+                container.appendChild(sectionDiv);
+            }
+
+            // Re-initialize Lucide icons after dynamic content
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            // User dropdown
+            var userWrapper = document.querySelector('.user-menu-wrapper');
+            var userDropdown = document.getElementById('user-dropdown');
+            if (userWrapper && userDropdown) {
+                userWrapper.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    userDropdown.classList.toggle('show');
+                });
+                document.addEventListener('click', function () {
+                    userDropdown.classList.remove('show');
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

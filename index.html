@@ -1,0 +1,195 @@
+<html lang="en">
+
+<head>
+    <script>
+        // Check if user is logged in
+        var isLoggedIn = localStorage.getItem('isLoggedIn');
+        if (!isLoggedIn || isLoggedIn !== 'true') {
+            window.location.href = 'register.html';
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Di</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <nav class="glass-nav">
+        <div class="logo">
+            <img src="assets/logo.png" alt="Brand Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="movies.html">Movies</a></li>
+            <li><a href="series.html">Series</a></li>
+            <li><a href="collection.html">Collection</a></li>
+            <li><a href="actors.html">Characters</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div class="user-menu-wrapper">
+                <i data-lucide="user-round" id="user-icon"></i>
+                <div class="user-dropdown" id="user-dropdown">
+                    <a href="login.html" class="dropdown-item">
+                        <i data-lucide="log-in"></i>
+                        <span>Login</span>
+                    </a>
+                    <a href="register.html" class="dropdown-item">
+                        <i data-lucide="user-plus"></i>
+                        <span>Register</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+
+    <main class="hero" id="hero-bg">
+        <div class="hero-content">
+            <h1 class="bg-text" id="bg-text">OPPENHEIMER</h1>
+            <h2 class="main-title" id="main-title">oppenheimer</h2>
+            <p class="description" id="description">
+                During World War II, Lt. Gen. Leslie Groves Jr. appoints physicist J. Robert Oppenheimer to work on the
+                top-secret Manhattan Project.
+            </p>
+            <div class="cta-btns">
+                <button class="btn-play">▶ Watch Movie</button>
+                <button class="btn-info">More Info →</button>
+            </div>
+        </div>
+
+        <div class="slider-container">
+            <div class="thumbnails">
+                <div class="card active" data-title="Oppenheimer" data-bg="OPPENHEIMER"
+                    data-desc="During World War II, Lt. Gen. Leslie Groves Jr. appoints physicist J. Robert Oppenheimer to work on the top-secret Manhattan Project."
+                    data-img="assets/oppenheimer-wide.webp">
+                    <img src="assets/Oppenheimer_poster.jpg" alt="1">
+                </div>
+                <div class="card" data-title="The Witcher" data-bg="WITCHER"
+                    data-desc="Geralt of Rivia, a mutated monster-hunter for hire, journeys toward his destiny in a turbulent world."
+                    data-img="assets/witcher-wide.jpg">
+                    <img src="assets/witcher_poster.jpg" alt="2">
+                </div>
+                <div class="card" data-title="Mission Impossible" data-bg="MISSION"
+                    data-desc="Ethan Hunt and his IMF team must track down a dangerous new weapon that threatens all of humanity."
+                    data-img="assets/mission-wide.jpeg">
+                    <img src="assets/mission_poster.jpeg" alt="3">
+                </div>
+                <div class="card" data-title="Dune: Part Two" data-bg="DUNE"
+                    data-desc="Paul Atreides unites with Chani and the Fremen while on a warpath of revenge against the conspirators."
+                    data-img="assets/Dune-wide.jpg.webp">
+                    <img src="assets/dune_Poster.jpg.webp" alt="4">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="movie-section trends-section">
+        <div class="section-header">
+            <h2 class="section-title">
+                Trending
+            </h2>
+            <a href="#" class="see-more">See More <i data-lucide="chevron-right"></i></a>
+        </div>
+
+        <div class="trends-grid">
+            <div class="trend-card trend-featured">
+                <img src="assets/napoleon.jpg" alt="Napoleon">
+                <div class="trend-overlay">
+                    <div class="trend-badge">#1</div>
+                    <div class="trend-info">
+                        <h3>Napoleon</h3>
+                        <div class="trend-meta">
+                            <span class="rating">⭐ 8.2</span>
+                        </div>
+                        <p class="trend-desc">Epic historical drama following the rise and fall of French Emperor
+                            Napoleon Bonaparte.</p>
+                        <button class="trend-play-btn">
+                            <i data-lucide="play"></i> Watch Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trend-card trend-medium">
+                <div class="trend-number special">2</div>
+                <img src="assets/Frankenstei.jpg" alt="Frankenstein">
+                <div class="trend-medium-overlay">
+                    <h4>Frankenstein</h4>
+                    <span class="rating">⭐ 7.5</span>
+                </div>
+            </div>
+
+            <div class="trend-card trend-medium">
+                <div class="trend-number special">3</div>
+                <img src="assets/Zootobia.webp" alt="Zootopia">
+                <div class="trend-medium-overlay">
+                    <h4>Zootopia</h4>
+                    <span class="rating">⭐ 7.5</span>
+                </div>
+            </div>
+            <div class="trend-card trend-medium">
+                <div class="trend-number special">4</div>
+                <img src="assets/Oppenheimer_poster.jpg" alt="Oppenheimer">
+                <div class="trend-medium-overlay">
+                    <h4>Oppenheimer</h4>
+                    <span class="rating">⭐ 7.5</span>
+                </div>
+            </div>
+            <div class="trend-card trend-medium">
+                <div class="trend-number special">5</div>
+                <img src="assets/john" alt="John Wick">
+                <div class="trend-medium-overlay">
+                    <h4>John Wick</h4>
+                    <span class="rating">⭐ 8</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="site-footer">
+        <div class="studios-container">
+            <h2 class="studios-title">Studios</h2>
+            <div class="studios-grid">
+                <div class="studio-card"><img src="assets/hbo.png" alt="HBO"></div>
+                <div class="studio-card"><img src="assets/disney.png" alt="Disney+"></div>
+                <div class="studio-card"><img src="assets/marvel.png" alt="Marvel"></div>
+                <div class="studio-card"><img src="assets/sony.png" alt="Sony"></div>
+                <div class="studio-card"><img src="assets/appletv.png" alt="Apple TV+"></div>
+            </div>
+        </div>
+
+        <div class="footer-content">
+            <div class="footer-links-grid">
+                <a href="#">Get Di App ></a>
+                <a href="#">Help ></a>
+                <a href="#">Di Pro ></a>
+                <a href="#">Advertising ></a>
+                <a href="#">Di Developer ></a>
+                <a href="#">Jobs ></a>
+                <a href="#">Privacy Policy ></a>
+            </div>
+
+            <div class="social-icons">
+                <a href="#"><i data-lucide="facebook"></i></a>
+                <a href="#"><i data-lucide="instagram"></i></a>
+                <a href="#"><i data-lucide="linkedin"></i></a>
+                <a href="#"><i data-lucide="youtube"></i></a>
+                <a href="#"><i data-lucide="send"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="movie/movies-data.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Series Details - Di</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <nav class="glass-nav">
+        <div class="logo">
+            <img src="assets/logo.png" alt="Brand Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="movies.html">Movies</a></li>
+            <li><a href="series.html" class="active">Series</a></li>
+            <li><a href="collection.html">Collection</a></li>
+            <li><a href="actors.html">Characters</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div class="user-menu-wrapper">
+                <i data-lucide="user-round" id="user-icon"></i>
+                <div class="user-dropdown" id="user-dropdown">
+                    <a href="#" class="dropdown-item">
+                        <i data-lucide="log-in"></i>
+                        <span>Login</span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <i data-lucide="user-plus"></i>
+                        <span>Register</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <br><br><br><br>
+
+    <main class="movie-page">
+        <section class="hero-section" id="hero-section">
+            <div class="hero-content">
+                <h1 class="movie-title" id="series-title">Loading...</h1>
+                <div class="movie-meta" id="series-meta">
+                    <span>Loading...</span>
+                </div>
+
+                <div class="hero-controls">
+                    <div class="action-icons">
+                        <button class="icon-btn"><i data-lucide="bookmark"></i></button>
+                        <button class="icon-btn"><i data-lucide="thumbs-up"></i></button>
+                        <button class="icon-btn"><i data-lucide="thumbs-down"></i></button>
+                    </div>
+                    <div class="main-buttons">
+                        <button class="btn-watch">
+                            <i data-lucide="play"></i> Watch Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-gallery" id="hero-gallery">
+                <!-- Gallery will be loaded dynamically -->
+            </div>
+        </section>
+
+        <section class="content-info">
+            <div class="info-block">
+                <h2 class="section-label" id="section-label">About Series</h2>
+                <p class="synopsis" id="synopsis">
+                    Loading...
+                </p>
+            </div>
+
+            <br><br>
+
+            <div class="info-block">
+                <h3 class="section-label">Genres</h3>
+                <div class="genre-tags" id="genre-tags">
+                    <!-- Genres will be loaded dynamically -->
+                </div>
+            </div>
+
+            <br><br>
+
+            <div class="info-block">
+                <h3 class="section-label">Cast</h3>
+                <div class="cast-list" id="cast-list">
+                    <!-- Cast will be loaded dynamically -->
+                </div>
+            </div>
+
+            <br><br>
+
+            <div class="info-block">
+                <h3 class="section-label">Series Information</h3>
+                <div id="series-info" style="color: #94a3b8; line-height: 1.8;">
+                    <!-- Additional info will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="studios-container">
+            <h2 class="studios-title">Studios</h2>
+            <div class="studios-grid">
+                <div class="studio-card"><img src="assets/hbo.png" alt="HBO"></div>
+                <div class="studio-card"><img src="assets/disney.png" alt="Disney+"></div>
+                <div class="studio-card"><img src="assets/marvel.png" alt="Marvel"></div>
+                <div class="studio-card"><img src="assets/sony.png" alt="Sony"></div>
+                <div class="studio-card"><img src="assets/appletv.png" alt="Apple TV+"></div>
+            </div>
+        </div>
+
+        <div class="footer-content">
+            <div class="footer-links-grid">
+                <a href="#">Get Di App ></a>
+                <a href="#">Help ></a>
+                <a href="#">Di Pro ></a>
+                <a href="#">Advertising ></a>
+                <a href="#">Di Developer ></a>
+                <a href="#">Jobs ></a>
+                <a href="#">Privacy Policy ></a>
+            </div>
+
+            <div class="social-icons">
+                <a href="#"><i data-lucide="facebook"></i></a>
+                <a href="#"><i data-lucide="instagram"></i></a>
+                <a href="#"><i data-lucide="linkedin"></i></a>
+                <a href="#"><i data-lucide="youtube"></i></a>
+                <a href="#"><i data-lucide="send"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () 
+        {
+            let urlread = new URLSearchParams(window.location.search);
+            let seriesid = urlread.get('id');
+
+            if (!seriesid) 
+            {
+                alert('Series not found!');
+                window.location.href = 'series.html';
+                return;
+            }
+
+            try 
+            {
+                let response = await fetch(`https://api.tvmaze.com/shows/${seriesid}`);
+                if (!response.ok) throw new Error('Series not found');
+                
+                let series = await response.json();
+
+                let responsecast = await fetch(`https://api.tvmaze.com/shows/${seriesid}/cast`);
+                let cast = await responsecast.json();
+
+                let imgresponse = await fetch(`https://api.tvmaze.com/shows/${seriesid}/images`);
+                let images = await imgresponse.json();
+
+                let herosec = document.getElementById('hero-section');
+                if (herosec && series.image && series.image.original) 
+                {
+                    herosec.style.backgroundImage = `linear-gradient(to right, #05070a 10%, rgba(5, 7, 10, 0.4) 50%, transparent 100%), url('${series.image.original}')`;
+                    herosec.style.backgroundSize = 'cover';
+                    herosec.style.backgroundPosition = 'center top';
+                }
+
+                let seriesname = document.getElementById('series-title');
+                if (seriesname) 
+                {
+                    seriesname.textContent = series.name;
+                }
+
+                let seriesdata = document.getElementById('series-meta');
+                if (seriesdata) 
+                {
+                    let rating = series.rating && series.rating.average 
+                        ? Math.round(series.rating.average / 2) 
+                        : 3;
+                    let stars = generatestar(rating);
+                    
+                    let premiered = series.premiered ? new Date(series.premiered).getFullYear() : 'N/A';
+                    let status = series.status || 'Unknown';
+                    let network = series.network ? series.network.name : (series.webChannel ? series.webChannel.name : 'N/A');
+                    seriesdata.innerHTML = `
+                        <span>${premiered}</span>
+                        <span class="separator">•</span>
+                        <span>${status}</span>
+                        <span class="separator">•</span>
+                        <span>${network}</span>
+                        <span class="rating">${stars}</span>
+                    `;
+                }
+
+                let synopsis = document.getElementById('synopsis');
+                if (synopsis && series.summary) 
+                {
+                    synopsis.innerHTML = series.summary;
+                }
+
+                let labelsection = document.getElementById('section-label');
+                if (labelsection) 
+                {
+                    labelsection.textContent = `About ${series.name}`;
+                }
+
+                let collectiontags = document.getElementById('genre-tags');
+                if (collectiontags && series.genres) 
+                {
+                    collectiontags.innerHTML = series.genres.map(genre =>
+                        `<span class="genre-tag">${genre}</span>`
+                    ).join('');
+                }
+
+                let herogallery = document.getElementById('hero-gallery');
+                if (herogallery && images && images.length > 0) 
+                {
+                    let galleryimg = images.slice(0, 4);
+                    herogallery.innerHTML = galleryimg.map((img, index) =>
+                        `<div class="thumb-card"><img src="${img.resolutions.medium.url}" alt="Scene ${index + 1}"></div>`
+                    ).join('');
+                }
+
+                let listcast = document.getElementById('cast-list');
+                if (listcast && cast && cast.length > 0) 
+                {
+                    let maincast = cast.slice(0, 8);
+                    listcast.innerHTML = maincast.map(member => 
+                    {
+                        let actorimg = member.person.image 
+                            ? member.person.image.medium 
+                            : 'assets/placeholder.jpg';
+                        return `<div class="cast-item" title="${member.person.name} as ${member.character.name}">
+                            <img src="${actorimg}" alt="${member.person.name}">
+                            <p style="font-size: 0.8rem; margin-top: 5px; text-align: center;">${member.person.name}</p>
+                        </div>`;
+                    }).join('');
+                }
+
+                let seriesinfo = document.getElementById('series-info');
+                if (seriesinfo) 
+                {
+                    let language = series.language || 'N/A';
+                    let runtime = series.runtime ? `${series.runtime} min` : 'N/A';
+                    let premiered = series.premiered || 'N/A';
+                    let ended = series.ended || 'Ongoing';
+                    let officsite = series.officsite || '#';
+
+                    seriesinfo.innerHTML = `
+                        <p><strong>Language:</strong> ${language}</p>
+                        <p><strong>Runtime:</strong> ${runtime} per episode</p>
+                        <p><strong>Premiered:</strong> ${premiered}</p>
+                        <p><strong>Ended:</strong> ${ended}</p>
+                        <p><strong>Official Site:</strong> <a href="${officsite}" target="_blank" style="color: #3b82f6;">${officsite !== '#' ? 'Visit' : 'N/A'}</a></p>
+                    `;
+                }
+
+                if (typeof lucide !== 'undefined') 
+                {
+                    lucide.createIcons();
+                }
+
+            } 
+            catch (error) 
+            {
+                console.error('Error loading series:', error);
+                alert('Error loading series data. Redirecting to series page...');
+                window.location.href = 'series.html';
+            }
+
+            var usermenu = document.querySelector('.user-menu-wrapper');
+            var userdrop = document.getElementById('user-dropdown');
+            if (usermenu && userdrop) 
+            {
+                usermenu.addEventListener('click', function (e) 
+                {
+                    e.stopPropagation();
+                    userdrop.classList.toggle('show');
+                });
+                document.addEventListener('click', function () 
+                {
+                    userdrop.classList.remove('show');
+                });
+            }
+        });
+
+        function generatestar(rating) {
+            let starsHTML = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) {
+                    starsHTML += '<i data-lucide="star" class="star-fill"></i>';
+                } else {
+                    starsHTML += '<i data-lucide="star"></i>';
+                }
+            }
+            return starsHTML;
+        }
+    </script>
+
+</body>
+
+</html>

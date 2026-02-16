@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Series - Di</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <nav class="glass-nav">
+        <div class="logo">
+            <img src="assets/logo.png" alt="Brand Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="movies.html">Movies</a></li>
+            <li><a href="series.html" class="active">Series</a></li>
+            <li><a href="collection.html">Collection</a></li>
+            <li><a href="actors.html">Characters</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div class="user-menu-wrapper">
+                <i data-lucide="user-round" id="user-icon"></i>
+                <div class="user-dropdown" id="user-dropdown">
+                    <a href="#" class="dropdown-item">
+                        <i data-lucide="log-in"></i>
+                        <span>Login</span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <i data-lucide="user-plus"></i>
+                        <span>Register</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <section class="movie-section" style="padding-top: 130px;">
+        <div class="section-header">
+            <h2 class="section-title">Series</h2>
+        </div>
+
+        <!-- Genre Filter Pills -->
+        <div class="genre-container">
+            <div class="genre-list" id="genre-filter">
+                <span class="genre-pill active" data-genre="all">All</span>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" style="text-align: center; padding: 40px; color: #94a3b8;">
+            <p>Loading series...</p>
+        </div>
+
+        <!-- Series Cards Grid -->
+        <div class="movie-grid" id="series-grid" style="flex-wrap: wrap;">
+            <!-- Cards will be populated dynamically from API -->
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="studios-container">
+            <h2 class="studios-title">Studios</h2>
+            <div class="studios-grid">
+                <div class="studio-card"><img src="assets/hbo.png" alt="HBO"></div>
+                <div class="studio-card"><img src="assets/disney.png" alt="Disney+"></div>
+                <div class="studio-card"><img src="assets/marvel.png" alt="Marvel"></div>
+                <div class="studio-card"><img src="assets/sony.png" alt="Sony"></div>
+                <div class="studio-card"><img src="assets/appletv.png" alt="Apple TV+"></div>
+            </div>
+        </div>
+
+        <div class="footer-content">
+            <div class="footer-links-grid">
+                <a href="#">Get Di App ></a>
+                <a href="#">Help ></a>
+                <a href="#">Di Pro ></a>
+                <a href="#">Advertising ></a>
+                <a href="#">Di Developer ></a>
+                <a href="#">Jobs ></a>
+                <a href="#">Privacy Policy ></a>
+            </div>
+
+            <div class="social-icons">
+                <a href="#"><i data-lucide="facebook"></i></a>
+                <a href="#"><i data-lucide="instagram"></i></a>
+                <a href="#"><i data-lucide="linkedin"></i></a>
+                <a href="#"><i data-lucide="youtube"></i></a>
+                <a href="#"><i data-lucide="send"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let seriesdata = [];
+        let allcollections = [];
+
+        document.addEventListener('DOMContentLoaded', async function () {
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            var grid = document.getElementById('series-grid');
+            var collectionfilter = document.getElementById('genre-filter');
+            var loading = document.getElementById('loading');
+
+            try {
+                let seriesid = [1, 73, 82, 216, 431, 305, 169, 335, 68, 143];
+                
+                let promises = seriesid.map(id => 
+                    fetch(`https://api.tvmaze.com/shows/${id}`)
+                        .then(response => response.json())
+                );
+
+                let results = await Promise.all(promises);
+                seriesdata = results;
+
+                loading.style.display = 'none';
+
+                seriesdata.forEach(series => 
+                {
+                    if (series.genres) 
+                    {
+                        series.genres.forEach(genre => 
+                        {
+                            if (allcollections.indexOf(genre) === -1) 
+                            {
+                                allcollections.push(genre);
+                            }
+                        });
+                    }
+                });
+
+                allcollections.forEach(genre => 
+                {
+                    var pill = document.createElement('span');
+                    pill.className = 'genre-pill';
+                    pill.setAttribute('data-genre', genre);
+                    pill.textContent = genre;
+                    collectionfilter.appendChild(pill);
+                });
+
+                seriesload('all');
+
+                var pills = collectionfilter.querySelectorAll('.genre-pill');
+                pills.forEach(pill => 
+                {
+                    pill.addEventListener('click', function () {
+                        pills.forEach(p => p.classList.remove('active'));
+                        this.classList.add('active');
+                        seriesload(this.getAttribute('data-genre'));
+                    });
+                });
+
+            } 
+            catch (error) 
+            {
+                console.error('Error fetching series:', error);
+                loading.innerHTML = '<p style="color: #ef4444;">Failed to load series. Please try again later.</p>';
+            }
+
+            function seriesload(filterGenre) 
+            {
+                grid.innerHTML = '';
+
+                seriesdata.forEach(series => 
+                {
+                    if (filterGenre && filterGenre !== 'all') 
+                    {
+                        if (!series.genres || series.genres.indexOf(filterGenre) === -1) return;
+                    }
+
+                    let rating = series.rating && series.rating.average 
+                        ? Math.round(series.rating.average / 2) 
+                        : 3;
+                    
+                    let stars = '';
+                    for (let s = 0; s < 5; s++) 
+                    {
+                        stars += s < rating ? '⭐' : '★';
+                    }
+
+                    let seriesrating = series.rating && series.rating.average 
+                        ? series.rating.average.toFixed(1) 
+                        : 'N/A';
+
+                    let posterimg = series.image && series.image.medium 
+                        ? series.image.medium 
+                        : 'assets/placeholder.jpg';
+
+                    var card = document.createElement('div');
+                    card.className = 'movie-card';
+                    card.style.cursor = 'pointer';
+                    
+                    card.addEventListener('click', function() 
+                    {
+                        window.location.href = `series-details.html?id=${series.id}`;
+                    });
+
+                    card.innerHTML =
+                        '<img src="' + posterimg + '" alt="' + series.name + '">' +
+                        '<div class="card-overlay">' +
+                        '<h3>' + series.name + '</h3>' +
+                        '<div class="rating">' + stars + ' ' + seriesrating + '</div>' +
+                        '<p style="font-size:0.8rem; color:#cbd5e1; margin-top:5px;">' + 
+                        (series.premiered ? new Date(series.premiered).getFullYear() : 'N/A') + 
+                        '</p>' +
+                        '</div>';
+                    grid.appendChild(card);
+                });
+            }
+
+            var usermenu = document.querySelector('.user-menu-wrapper');
+            var userdrop = document.getElementById('user-dropdown');
+            if (usermenu && userdrop) 
+            {
+                usermenu.addEventListener('click', function (e) 
+                {
+                    e.stopPropagation();
+                    userdrop.classList.toggle('show');
+                });
+                document.addEventListener('click', function () 
+                {
+                    userdrop.classList.remove('show');
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>
